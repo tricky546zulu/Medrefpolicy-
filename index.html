@@ -1,168 +1,970 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Policy Directory</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Paramedic Policy Guide</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom and Tailwind Styles -->
     <style>
+        /* Tailwind CSS Reset and Base Styles */
+        *,:after,:before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}
+        :after,:before{--tw-content:""}
+        html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal}
+        body{margin:0;line-height:inherit}
+        h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}
+        a{color:inherit;text-decoration:inherit}
+        button{text-transform:none}
+        button,[type=button],[type=reset],[type=submit]{-webkit-appearance:button;background-color:transparent;background-image:none}
+        svg{display:block;vertical-align:middle}
+        
+        /* Custom Application Styles */
         body {
+            background-color: #0B1120;
+            color: #94a3b8;
             font-family: 'Inter', sans-serif;
         }
-        .policy-card {
-            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        .sticky-header {
+            position: sticky; top: 0; z-index: 50;
+            background-color: rgba(11, 17, 32, 0.9);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid #1e293b;
         }
-        .policy-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        .accordion-content {
+            max-height: 0; overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .accordion-content.open { 
+            max-height: 10000px; /* Increased max-height for longer policies */
+        }
+        .accordion-header svg.chevron { 
+            transition: transform 0.3s ease-in-out; 
+        }
+        .accordion-header[aria-expanded="true"] svg.chevron { 
+            transform: rotate(180deg); 
+        }
+        .focus-ring {
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+        }
+        .focus-ring:focus-visible {
+             --tw-ring-color: rgb(34 211 238 / .7);
+             box-shadow: 0 0 0 2px #0B1120, 0 0 0 4px var(--tw-ring-color);
         }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-800">
+<body class="bg-slate-900 text-slate-400">
 
-    <div class="container mx-auto px-4 py-8 md:py-12">
+    <!-- Main Container -->
+    <div class="container mx-auto max-w-5xl">
 
-        <!-- Header Section -->
-        <header class="text-center mb-8 md:mb-12">
-            <h1 class="text-4xl md:text-5xl font-bold text-gray-900">Policy Directory</h1>
-            <p class="mt-3 text-lg text-gray-600 max-w-2xl mx-auto">Your central hub for all company policies. Search, review, and stay informed.</p>
+        <!-- Header -->
+        <header id="main-header" class="sticky-header">
+            <div class="px-4 pt-4 pb-3 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between gap-4">
+                     <div class="flex items-center gap-3">
+                         <div class="flex-shrink-0 bg-cyan-500/10 p-2 rounded-lg">
+                            <svg class="h-6 w-6 text-cyan-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3H18C19.1046 3 20 3.89543 20 5V21C20 22.1046 19.1046 23 18 23H6C4.89543 23 4 22.1046 4 21V5C4 3.89543 4.89543 3 6 3ZM6 5V21H18V5H6ZM8 7H16V9H8V7ZM8 11H16V13H8V11ZM8 15H13V17H8V15Z"></path></svg>
+                        </div>
+                        <h1 class="text-lg sm:text-xl font-bold text-slate-100 tracking-tight">Paramedic Policy Guide</h1>
+                    </div>
+                    <div class="flex items-center gap-2">
+                         <a href="https://collegeofparamedics.sk.ca/professional-practice/protocol-manuals/" target="_blank" rel="noopener noreferrer" class="flex-shrink-0 text-xs bg-cyan-500/10 text-cyan-400 font-semibold py-2 px-3 rounded-lg hover:bg-cyan-500/20 hover:text-cyan-300 transition-colors">
+                            SCoP Protocols
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Search Input -->
+                <div class="mt-4 relative">
+                    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
+                        <svg class="h-5 w-5 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <input type="text" id="searchInput" placeholder="Search policies..." class="focus-ring block w-full rounded-lg border-0 bg-slate-800 py-3 pl-11 pr-4 text-slate-200 ring-1 ring-inset ring-slate-700 placeholder:text-slate-500 focus:ring-2 focus:ring-inset sm:text-sm sm:leading-6">
+                </div>
+            </div>
         </header>
 
-        <!-- Search Bar -->
-        <div class="mb-8 max-w-2xl mx-auto">
-            <div class="relative">
-                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                        <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
-                    </svg>
-                </div>
-                <input 
-                    id="search" 
-                    type="text" 
-                    placeholder="Search for policies (e.g., 'Remote Work', 'Security')" 
-                    class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-full focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out"
-                    onkeyup="filterPolicies()">
-            </div>
+        <!-- Contact Info -->
+        <div class="px-4 sm:px-6 lg:px-8 py-3 border-b border-slate-800">
+            <p class="text-center text-sm text-slate-400">
+                For any questions, please contact: <a href="mailto:sean546mc@proton.me" class="font-medium text-cyan-400 hover:text-cyan-300">sean546mc@proton.me</a>
+            </p>
         </div>
 
-        <!-- Policies Grid -->
-        <div id="policy-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- A-Z Quick Navigation -->
+        <nav id="az-nav-sticky-wrapper" class="bg-slate-800/70 shadow-sm backdrop-blur-lg sticky z-40">
+            <div id="az-nav" class="flex flex-nowrap justify-start sm:justify-center overflow-x-auto px-4 sm:px-6 lg:px-8 py-2 gap-x-1">
+                <!-- A-Z buttons will be generated here by JS -->
+            </div>
+        </nav>
 
-            <!-- Policy Card 1 -->
-            <div class="policy-card bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col" data-name="Remote Work Policy" data-category="HR">
-                <div class="flex-grow">
-                    <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mb-3">Human Resources</span>
-                    <h2 class="text-xl font-bold text-gray-900 mb-2">Remote Work Policy</h2>
-                    <p class="text-gray-600 text-sm leading-relaxed">Guidelines and expectations for employees working remotely, including communication protocols, equipment, and security requirements.</p>
-                </div>
-                <div class="mt-6 flex justify-end space-x-3">
-                    <button class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg">Download PDF</button>
-                    <button class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg">View Full Policy</button>
-                </div>
-            </div>
+        <!-- Policy List -->
+        <main id="policyList" class="p-4 sm:p-6 lg:p-8 space-y-3">
+            <!-- Policy cards will be injected here -->
+        </main>
 
-            <!-- Policy Card 2 -->
-            <div class="policy-card bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col" data-name="Information Security Policy" data-category="IT">
-                 <div class="flex-grow">
-                    <span class="inline-block bg-red-100 text-red-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mb-3">IT & Security</span>
-                    <h2 class="text-xl font-bold text-gray-900 mb-2">Information Security Policy</h2>
-                    <p class="text-gray-600 text-sm leading-relaxed">Mandatory procedures for protecting company and customer data, covering data classification, access control, and incident response.</p>
-                </div>
-                <div class="mt-6 flex justify-end space-x-3">
-                    <button class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg">Download PDF</button>
-                    <button class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg">View Full Policy</button>
-                </div>
-            </div>
-
-            <!-- Policy Card 3 -->
-            <div class="policy-card bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col" data-name="Employee Code of Conduct" data-category="HR">
-                 <div class="flex-grow">
-                    <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mb-3">Human Resources</span>
-                    <h2 class="text-xl font-bold text-gray-900 mb-2">Employee Code of Conduct</h2>
-                    <p class="text-gray-600 text-sm leading-relaxed">Outlines professional behavior standards, including anti-harassment, anti-discrimination, and conflict of interest policies.</p>
-                </div>
-                <div class="mt-6 flex justify-end space-x-3">
-                    <button class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg">Download PDF</button>
-                    <button class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg">View Full Policy</button>
-                </div>
-            </div>
-
-            <!-- Policy Card 4 -->
-            <div class="policy-card bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col" data-name="Travel and Expense Policy" data-category="Finance">
-                 <div class="flex-grow">
-                    <span class="inline-block bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mb-3">Finance</span>
-                    <h2 class="text-xl font-bold text-gray-900 mb-2">Travel and Expense Policy</h2>
-                    <p class="text-gray-600 text-sm leading-relaxed">Procedures for booking business travel and submitting expenses for reimbursement. Details approved vendors and spending limits.</p>
-                </div>
-                <div class="mt-6 flex justify-end space-x-3">
-                    <button class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg">Download PDF</button>
-                    <button class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg">View Full Policy</button>
-                </div>
-            </div>
-            
-            <!-- Policy Card 5 -->
-            <div class="policy-card bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col" data-name="Acceptable Use of Technology" data-category="IT">
-                 <div class="flex-grow">
-                    <span class="inline-block bg-red-100 text-red-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mb-3">IT & Security</span>
-                    <h2 class="text-xl font-bold text-gray-900 mb-2">Acceptable Use of Technology</h2>
-                    <p class="text-gray-600 text-sm leading-relaxed">Defines appropriate use of company-owned devices, networks, and software. Includes privacy and monitoring information.</p>
-                </div>
-                <div class="mt-6 flex justify-end space-x-3">
-                    <button class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg">Download PDF</button>
-                    <button class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg">View Full Policy</button>
-                </div>
-            </div>
-            
-            <!-- Policy Card 6 -->
-            <div class="policy-card bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col" data-name="Paid Time Off (PTO) Policy" data-category="HR">
-                 <div class="flex-grow">
-                    <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mb-3">Human Resources</span>
-                    <h2 class="text-xl font-bold text-gray-900 mb-2">Paid Time Off (PTO) Policy</h2>
-                    <p class="text-gray-600 text-sm leading-relaxed">Details on vacation, sick leave, and personal day accrual, usage, and request procedures. Includes holiday schedules.</p>
-                </div>
-                <div class="mt-6 flex justify-end space-x-3">
-                    <button class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg">Download PDF</button>
-                    <button class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg">View Full Policy</button>
-                </div>
-            </div>
-            
-             <!-- No results message -->
-            <div id="no-results" class="hidden col-span-1 md:col-span-2 lg:col-span-3 text-center py-12">
-                <h3 class="text-xl font-semibold text-gray-700">No Policies Found</h3>
-                <p class="text-gray-500 mt-2">Try adjusting your search terms. If you can't find a policy, please contact HR.</p>
-            </div>
-
+        <!-- No Results Message -->
+        <div id="noResults" class="hidden text-center py-16 px-6">
+            <svg class="mx-auto h-12 w-12 text-slate-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+            </svg>
+            <h3 class="mt-4 text-lg font-semibold text-slate-200">No Policies Found</h3>
+            <p class="mt-1 text-sm text-slate-400">Your search did not match any policies. Please try again.</p>
         </div>
 
     </div>
 
-    <script>
-        function filterPolicies() {
-            const searchInput = document.getElementById('search').value.toLowerCase();
-            const policyCards = document.querySelectorAll('.policy-card');
-            const noResultsMessage = document.getElementById('no-results');
-            let visibleCount = 0;
+    <!-- Footer with Disclaimer -->
+    <footer class="border-t border-slate-800 mt-12">
+        <div class="container mx-auto max-w-5xl py-8 px-4 sm:px-6 lg:px-8 text-center text-slate-500">
+            <h4 class="font-semibold text-slate-400 mb-2">Legal Disclaimer</h4>
+            <p class="text-xs max-w-3xl mx-auto leading-relaxed">
+                This guide is intended for rapid reference and educational purposes only. It is not a substitute for the official Saskatchewan College of Paramedics (SCoP) Clinical Practice Protocols, medical direction, or professional clinical judgment. The user assumes full responsibility for applying these protocols. Always refer to the most current official protocols and consult with medical control as required. The developers of this tool are not liable for any errors, omissions, or for any outcomes resulting from the use of this information.
+            </p>
+        </div>
+    </footer>
 
-            policyCards.forEach(card => {
-                const policyName = card.dataset.name.toLowerCase();
-                const policyCategory = card.dataset.category.toLowerCase();
-                
-                if (policyName.includes(searchInput) || policyCategory.includes(searchInput)) {
-                    card.style.display = 'flex';
-                    visibleCount++;
-                } else {
-                    card.style.display = 'none';
+
+    <!-- Embedded JavaScript -->
+    <script>
+        // --- DATA STORE ---
+        const policies = [
+            // --- GENERAL POLICIES ---
+            {
+                name: 'Intercepts',
+                category: 'General Policies',
+                details: {
+                    'Description': ['This policy outlines when to arrange an intercept with a higher level of service and the procedures to follow.'],
+                    'Indications for Intercept': ['An intercept may be needed when a patient becomes unexpectedly unstable during an inter-facility transfer or is being transported from the field to a facility in an area served by a higher level of care.', 'Members must be aware of locations offering higher levels of service, including ground and air medical services.', 'If a patient\'s condition warrants it, an intercept should be arranged. If unsure, the member should consult with the higher-level service.'],
+                    'Patients who may benefit from an intercept': ['Undergoing CPR.', 'In respiratory distress.', 'Hypotensive.', 'Experiencing uncontrolled chest pain of suspected cardiac origin.', 'Having a grand mal seizure lasting longer than 5 minutes or repeated seizures without regaining consciousness.', 'Experiencing a decreased level of consciousness where hypoglycemia or narcotic overdose has not been ruled out.', 'Experiencing a potentially dangerous arrhythmia.', 'In imminent childbirth.'],
+                    'Procedure after intercept': ['The higher-trained member has three options:<ul><li>Transfer the patient to their unit, with the referring member accompanying them to assist.</li><li>Accompany the patient in the referring unit.</li><li>Return to their own unit if it\'s determined that no further interventions are required.</li></ul>', 'Crews must exercise extreme caution, stopping only in safe areas and paying attention to traffic.'],
+                    'Review': ['All intercepts will be reviewed by both services involved to ensure appropriateness.', 'Cases where an indicated intercept was not performed will be reviewed and forwarded to the Saskatchewan College of Paramedics (SCoP) and the Ministry of Health.']
                 }
-            });
+            },
+            {
+                name: 'Clinical Trials',
+                category: 'General Policies',
+                details: {
+                    'Description': ['This policy governs paramedic participation in clinical research studies that deviate from established provincial protocols.'],
+                    'Notification of PPC': ['Paramedics or groups must inform the Paramedic Practice Committee (PPC) before participating in research that impacts or deviates from approved protocols. Study results that may affect protocols must be shared with the PPC upon completion.'],
+                    'Submission to PPC': ['A standardized informational summary must be submitted to the PPC for review. For time-sensitive studies, an expedited review process may be considered. If the trial requires deviation from the current scope of practice, approval from the College of Physicians and Surgeons is required.'],
+                    'Role of PPC': ['The PPC\'s role is not to approve participation but to review the overall safety and deviation from established protocols. The PPC will determine if a temporary or interim protocol is warranted, which would require approval from the College of Physicians and Surgeons. A study does not automatically mean a provincial protocol will be changed.']
+                }
+            },
+            {
+                name: 'Communication Failure',
+                category: 'General Policies',
+                details: {
+                    'Description': ['This policy provides guidance for situations where communication with Online Medical Control (OLMC) is not possible.'],
+                    'Procedure': ['If contact with an OLMC physician is impossible and all alternate methods are exhausted, a practitioner may proceed with procedures that are:<ul><li>Necessary for the patient\'s emergency care.</li><li>Significant for the patient\'s survival or well-being.</li><li>An accepted standard of pre-hospital treatment in Saskatchewan.</li></ul>'],
+                    'Documentation': ['A supplementary form must be completed as soon as possible.', 'The OLMC physician will later countersign the form if the communication failure was genuine and the care provided was appropriate.', 'A photocopy marked "Communication Failure" must be sent immediately to the Ministry of Health\'s Acute & Emergency Services Branch.']
+                }
+            },
+            {
+                name: 'Conflict Between Health Care Providers',
+                category: 'General Policies',
+                details: {
+                    'Description': ['This policy outlines steps to resolve disagreements between paramedics or with other health care professionals.'],
+                    'Procedure': ['Contact a physician for further orders whenever possible to resolve disagreements about patient care.', 'If a physician cannot be contacted:<ul><li>The patient\'s well-being is the first priority.</li><li>The paramedic will not perform any intervention outside their scope of practice.</li><li>The professional with the highest level of training for that specific medical condition will be responsible for patient care.</li><li>The paramedic must document the disagreement and all steps taken to resolve it in detail.</li><li>A copy of the Patient Care Report (PCR) and other documents will be sent to the appropriate Saskatchewan Health Authority (SHA) Medical Advisor.</li></ul>'],
+                    'Refusal of Orders': ['A paramedic can refuse any order from another health care professional, including a physician, if they believe it is not in the patient\'s best interest.']
+                }
+            },
+            {
+                name: 'Conflict with Online Medical Control (OLMC)',
+                category: 'General Policies',
+                details: {
+                    'Description': ['This policy details the actions to be taken if a paramedic disagrees with orders from an OLMC physician.'],
+                    'Procedure': ['If a PCP, ICP, or ACP believes an OLMC physician\'s orders are contraindicated or not in the patient\'s best interest, they must:<ul><li>Inform OLMC of the conflict and request a change of orders.</li><li>If OLMC is unwilling to change the orders, the paramedic should revert to treatments that do not require OLMC and make an immediate transport decision.</li><li>The situation must be reported in writing as soon as possible to the Medical Advisor and the Ministry of Health.</li></ul>']
+                }
+            },
+            {
+                name: 'Controlled Substances',
+                category: 'General Policies',
+                details: {
+                    'Description': ['This policy specifies which controlled substances paramedics are permitted to administer under a Health Canada exemption. Paramedics are bound by their scope of practice as defined in the Clinical Practice Protocols, regardless of the exemption.'],
+                    'Exemptions': ['The following exemptions for controlled substances have been granted to paramedics employed by a licensed ambulance service:<ul><li><strong>Intermediate Care Paramedics (ICP):</strong> Benzodiazepines: diazepam, lorazepam, and midazolam.</li><li><strong>Advanced Care Paramedics (ACP) and Critical Care Paramedics (CCP):</strong> Benzodiazepines: diazepam, lorazepam, and midazolam; Opioid narcotics: fentanyl, morphine, pethidine, hydromorphone; Anesthetics: ketamine.</li></ul>', 'No other controlled substances may be administered.']
+                }
+            },
+            {
+                name: 'Death in the Field',
+                category: 'General Policies',
+                details: {
+                    'Description': ['This policy outlines the criteria and procedures for pronouncing death in the field.'],
+                    'Paramedic\'s Role': ['Paramedics have the primary responsibility to pronounce an individual deceased based on the protocol\'s criteria. The coroner\'s duties are to investigate circumstances of death when not due to natural causes and to make recommendations to prevent similar deaths.'],
+                    'Procedure at the Scene': ['Do not disturb the scene.', 'Call local police if they are not present. Police are responsible for calling the coroner.'],
+                    'Circumstances for Pronouncing Death': ['Even if CPR has been initiated, patients may be pronounced dead in the field under the following circumstances:<ul><li>Injuries incompatible with life (e.g., decapitation, rigor mortis).</li><li>CPR performance places the rescuer at personal risk.</li><li>Valid Do Not Resuscitate (DNR) order or Advanced Care Directive is present.</li><li>Blunt or penetrating trauma victims with no vital signs, no pupillary reflexes, or in asystole upon EMS arrival.</li><li>Traumatic cardiopulmonary arrest with a transport time >15 minutes from when the arrest is identified.</li><li>Cardiac arrest patients with no resuscitation for at least 15 minutes before EMS arrival and who are in asystole.</li><li>Cardiac arrest patients who fail to respond to 30 minutes of basic resuscitation or 20 minutes of full ACP resuscitation and are in asystole or PEA. OLMC may be contacted for consultation in these cases.</li><li>Drowning victims submerged for over 60 minutes and in asystole.</li><li>Hypothermia victims with a frozen, non-compliant chest.</li><li>Rescuers are exhausted, or procedures cause significant evacuation delays for patients with a core temperature <30°C.</li></ul>'],
+                    'Exceptions (Continue Resuscitation)': ['EMRs may only pronounce death in cases of injuries incompatible with life, risk to rescuers, or a valid DNR. In all other circumstances, resuscitation must continue until an intercept with a PCP or higher arrives or OLMC is consulted.', 'Drowning or hypothermia cases not meeting the specific criteria above.', 'Known drug overdose patients, who should receive CPR until arrival at a facility unless confirmed to be in asystole.'],
+                    'Special Considerations': ['If there is any doubt, EMRs, PCPs, and ICPs should provide CPR until OLMC can be contacted.', 'If foul play is suspected, do not disturb the body or scene until authorized by police/coroner.', 'Continue CPR to the hospital if the patient is a known organ donor candidate; OLMC can assist with this decision.']
+                }
+            },
+            {
+                name: 'Destination and Bypass',
+                category: 'General Policies',
+                details: {
+                    'Description': ['This policy provides guidelines for determining the most appropriate destination for a patient, which may involve bypassing a closer facility.'],
+                    'Guiding Principle': ['The paramedic makes the final decision on the most appropriate destination. The Ambulance Act states that in the absence of a physician\'s order, the paramedic will transport the patient to the nearest location where the required medical attention is available. This may not be the facility the patient requests.'],
+                    'System Requirements': ['Health care facilities and EMS agencies must have agreements regarding destination and bypass policies, supported by ongoing communication.'],
+                    'Non-Emergency (Elective) Patients': ['If a paramedic assesses an elective patient and finds their condition is more serious than expected, they should:<ul><li>Contact a physician to re-route to the closest appropriate facility.</li><li>If a physician is unavailable, transport to the closest appropriate facility.</li><li>If a physician refuses re-routing, proceed as planned and document carefully.</li></ul>']
+                }
+            },
+            {
+                name: 'Health Care Directives',
+                category: 'General Policies',
+                details: {
+                    'Description': ['This policy outlines the recognition and application of Health Care Directives, also known as living wills or advance directives.'],
+                    'Types of Directives': ['Specifies treatments to be consented to or refused.', 'Names a "proxy" to make decisions on the patient\'s behalf.'],
+                    'Validity Criteria': ['A directive is valid if it is in writing and:<ul><li>The patient is 16 years or older and competent.</li><li>It is signed and dated by the patient (no expiry date).</li><li>It does not need to be witnessed.</li></ul>'],
+                    'When to Follow a Directive': ['A paramedic must follow a valid directive unless:<ul><li>There is an indication it was cancelled (orally, in writing, or by destruction).</li><li>The directive is not clear about the specific circumstances.</li></ul>'],
+                    'Procedure in Life-Threatening Situations': ['Do not delay treatment to locate a directive. Initiate treatment unless a family member states the patient did not wish to be resuscitated.', 'Do not delay treatment to contact a proxy who is not at the scene.'],
+                    'Summary of Actions': ['Always ask if a written Health Care Directive exists.', 'Document its existence on the PCR.', 'Respect the directive unless it is unclear or identities cannot be confirmed.', 'Inform receiving facility staff about the directive.', 'If a directive or proxy cannot be located immediately in a life-threatening situation, initiate treatment and contact a physician.']
+                }
+            },
+            {
+                name: 'Load and Go',
+                category: 'General Policies',
+                details: {
+                    'Description': ['This policy identifies patients with life-threatening conditions who require rapid transport with minimal on-scene time.'],
+                    'Conditions Requiring Rapid Transport': ['Airway obstruction not quickly relieved.', 'Cardiorespiratory arrest (except for ACP).', 'Shock or conditions likely to cause shock.', 'Head injury with unconsciousness or penetrating wound (except for ACP).', 'Respiratory distress not relieved by oxygen (except for ACP).', 'Seizure activity lasting longer than fifteen minutes (except for ACP).'],
+                    'Note': ['A secondary survey should not be done on-scene for these patients but can be done en route if it doesn\'t interfere with managing life-threats. An intercept should be arranged if the patient\'s condition deteriorates and a higher level of care is available.']
+                }
+            },
+            {
+                name: 'Medication Administration in Rare, Life-Threatening Conditions',
+                category: 'General Policies',
+                details: {
+                    'Description': ['This policy allows for the administration of a patient\'s own specialized medication in rare, life-threatening situations where the medication is not in the protocol manual.'],
+                    'Procedure': ['A Paramedic (PCP or higher) may administer the medication if:<ul><li>A complete assessment determines the medication is warranted, and the paramedic is aware of the risks.</li><li>Medical consultation is obtained.</li><li>The administration is a critical, life-saving intervention.</li><li>The instance is reported to the SCoP within 30 days for review. Failure to report will be referred to the Professional Conduct Committee.</li></ul>']
+                }
+            },
+            {
+                name: 'Palliative Care Deaths',
+                category: 'General Policies',
+                details: {
+                    'Description': ['This policy provides procedures for expected deaths of palliative care patients in a private residence or nursing home.'],
+                    'Definition': ['Palliative care patients are those with a terminal illness where death is probable within days or months.'],
+                    'Procedure for Expected Death': ['The EMR/paramedic may pronounce death and inform the patient\'s physician if they are not present.', 'The EMR/paramedic may authorize the removal of the body to a funeral home as chosen by the family or per the palliative care plan.', 'It is not necessary to contact the coroner or police.'],
+                    'Note': ['If there is any evidence the death was not due to the terminal illness, treat it as any other unexpected death and contact the coroner and police.']
+                }
+            },
+            {
+                name: 'Physician / Medical Consultation',
+                category: 'General Policies',
+                details: {
+                    'Purpose': ['Consultation is encouraged when a paramedic requires clarification or guidance on patient care, which is part of their professional duty to provide care within their ability and seek help when needed.']
+                }
+            },
+            {
+                name: 'Physician on Scene',
+                category: 'General Policies',
+                details: {
+                    'Patient\'s Private Physician': ['If the patient\'s own physician is present and assumes responsibility, the paramedic should defer to their orders.'],
+                    'Intervening Physician (No OLMC)': ['The paramedic should relinquish responsibility if the physician is willing to assume it, document interventions, and sign the PCR. The physician should agree to accompany the patient if treatment differs from protocol.'],
+                    'Intervening Physician (OLMC Exists)': ['The OLMC physician is ultimately responsible and will decide who manages the patient\'s care after communicating with the on-scene physician. If there is a disagreement, the paramedic takes orders from OLMC. If the intervening physician assumes responsibility, their orders should be repeated over the radio for recording, and they must document their intervention on the PCR.']
+                }
+            },
+            {
+                name: 'Protocol Development',
+                category: 'General Policies',
+                details: {
+                    'Description': ['This policy describes the evidence-based process for members to propose new or amended protocols. It outlines a 9-step process that includes identifying a clinical question, conducting a literature search, evaluating evidence, consulting stakeholders, and analyzing the impact and costs of the proposed change.']
+                }
+            },
+            {
+                name: 'Protocol Deviation',
+                category: 'General Policies',
+                details: {
+                    'Guiding Principle': ['Deviation may be necessary if following the protocol would be harmful or not in the patient\'s best interest. It must always be done with the patient\'s best interest in mind and be backed by documented clinical reasoning.'],
+                    'Procedure': ['The paramedic performs a complete assessment and determines if deviation is warranted, understanding the risks involved.', 'Consult a peer or another expert member of the medical team, if available. Physician authorization may be part of this process.', 'The paramedic may proceed with the deviation only if they are comfortable performing it and it is consistent with their training and scope of practice. Documentation must include reasons for the deviation and the patient\'s response.', 'All deviations must be reported to the Medical Advisor and SCoP within 30 days. Unreported deviations will be investigated as professional misconduct.', 'SCoP will report all deviations to the PPC to determine if a new protocol is needed.']
+                }
+            },
+            {
+                name: 'Public Access AED',
+                category: 'General Policies',
+                details: {
+                    'Description': ['This policy provides recommendations for organizations implementing Public Access Defibrillation (PAD) programs.'],
+                    'Recommendations': ['Organizations may choose to advise the local Health Authority of their intent to become a PAD site.', 'Training must be compliant with Canadian Heart and Stroke Foundation guidelines.', 'AEDs must be Canadian Standards Association (CSA) approved.', 'A quality assurance process should be established for ongoing skill retention and recertification.'],
+                    'EMS Arrival': ['When EMS arrives on scene, they assume all responsibility for patient care.'],
+                    'Liability': ['The agency should have proper liability insurance. Critical Incident Stress Debriefing (CISD) should be available for responders.']
+                }
+            },
+            {
+                name: 'Refusal of Care',
+                category: 'General Policies',
+                details: {
+                    'Description': ['This policy details the requirements that must be met before a paramedic can honour a patient\'s refusal of care.'],
+                    'Criteria for Valid Refusal': ['The paramedic must ensure the patient:<ul><li>Is oriented to person, place, and time.</li><li>Shows no significant impairment from alcohol, drugs, or illness.</li><li>Reasonably understands the provisional diagnosis and risks of refusal.</li><li>Understands instructions for follow-up and how to reactivate the EMS system if their condition worsens.</li></ul>'],
+                    'Documentation': ['Must include patient name, date/time/location, vital signs (if allowed), mental status, witness names, and reason for refusal.'],
+                    'Patients Under 18': ['Should be encouraged to receive treatment, but can refuse care if they can comprehend their condition and the risks.'],
+                    'Patients Who Must Be Transported': ['Includes those who are a danger to themselves or others, and victims of child abuse with potential for further abuse.'],
+                    'Mutual Agreement': ['In cases where the paramedic and patient agree transport is not needed, the patient should still be advised to seek medical follow-up. When in doubt, err on the side of safety and transport.']
+                }
+            },
+            // --- MEDICAL ---
+            {
+                name: 'Acute Abdominal (Non-Traumatic)',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Place the patient in a position of comfort, administer oxygen if clinically indicated, and record a baseline pain evaluation.', 'Consider an intercept or additional resources.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.'],
+                    'ACP Interventions': ['If clinically indicated, administer analgesics, titrating to effect.'],
+                    'Branching Protocols': ['<strong>Nausea/Vomiting:</strong> If present, proceed to the Nausea/Vomiting protocol.', '<strong>Shock:</strong> If signs and symptoms of shock are present, proceed to the Shock protocol.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Acute Coronary Syndromes (ACS)',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['<strong>EMR/PCP/ICP/ACP:</strong> If clinically indicated, administer oxygen (titrate to effect) and a platelet inhibitor (titrate to effect).', '<strong>EMR (if patient has own prescription):</strong> If clinically indicated, assist the patient in taking their prescribed nitroglycerin.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.', 'If clinically indicated, administer an anti-anginal medication, titrating to effect.'],
+                    'ACP Interventions': ['If clinically indicated, administer an analgesic, titrating to effect.', 'If chest pain is absent or atypical, consider administering a sympathomimetic, titrating to effect.', 'Notify the receiving hospital if ST-elevation is noted.'],
+                    'Branching Protocols': ['<strong>Nausea/Vomiting:</strong> If present, go to the Nausea/Vomiting protocol.', '<strong>Arrhythmia:</strong> If present, go to the Tachycardia or Bradycardia protocol as appropriate.', '<strong>Cardiogenic Shock:</strong> If present, this is managed within the protocol.', '<strong>STEMI:</strong> If present, go to the ST Elevation MI (STEMI) protocol.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Agitated Patients',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['<strong>Assess for Immediate Danger:</strong> Prioritize protecting yourself and others. Consider law enforcement support if indicated for safety.', '<strong>Patient Care:</strong> The primary attendant should remain with the patient during transport. If clinically indicated, administer oxygen (titrate to effect).', '<strong>Restraints:</strong> May be used if the patient is a threat to self or others. Ensure rapid airway maintenance is possible, explain actions to family, and document the patient\'s status serially.'],
+                    'ICP Interventions': ['If clinically indicated, consider administering a benzodiazepine, titrating to effect.'],
+                    'ACP Interventions': ['If clinically indicated, consider administering a benzodiazepine, antipsychotic, or sedative, titrating to effect.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Alcohol Withdrawal',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Ensure scene safety and consider law enforcement support.', 'Manage airway as required, administer oxygen if indicated, and obtain a blood glucose reading.', 'Consider an intercept or additional resources.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.', 'If clinically indicated, administer an anti-emetic, titrating to effect.'],
+                    'ACP Interventions': ['If clinically indicated, consider administering vitamin B1 (thiamine), titrating to effect.', 'If indicated by a current withdrawal scoring criteria (per SHA), administer a benzodiazepine, titrating to effect.'],
+                    'Branching Protocols': ['<strong>Actively Seizing:</strong> If present, go to the Seizure protocol.', '<strong>Hypoglycemic:</strong> If present, go to the Hypoglycemic protocol.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Allergic / Anaphylaxis Reaction',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Administer oxygen if indicated and consider "load and go" for severe respiratory distress.', 'Note severity signs (respiratory status, skin, swelling), allergies, onset, and possible toxin.', 'If an insect stinger is present, remove it by scraping.', '<strong>EMR:</strong> If clinically indicated, administer an Epi-Pen, titrating to effect.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.', 'If clinically indicated, administer a bronchodilator, titrating to effect.', 'If clinically indicated, administer a sympathomimetic (e.g., epinephrine), titrating to effect.'],
+                    'ACP Interventions': ['If clinically indicated, administer an antihistamine and/or a steroid, titrating to effect.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Asystole/PEA',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['If indicated, initiate high-quality CPR.', 'Manage airway, administer oxygen if indicated, and attach an AED, following prompts.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.', 'Rule out reversible causes (H\'s and T\'s).'],
+                    'ACP Interventions': ['If clinically indicated, administer a sympathomimetic (e.g., epinephrine) and/or an alkalinizing agent, titrating to effect.'],
+                    'Branching Protocols': ['<strong>Termination:</strong> If criteria are met, proceed to the Death in the Field policy to terminate resuscitation or pronounce death.'],
+                    'Transport': ['Transport if resuscitation is continued.']
+                }
+            },
+            {
+                name: 'Bradycardia',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Manage airway and administer oxygen if indicated.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access. Rule out hypovolemia as a cause.'],
+                    'Patient Status': ['<strong>Stable Persistent Bradycardia:</strong> Monitor and observe.', '<strong>Unstable Persistent Bradycardia:</strong> <ul><li><strong>ACP Interventions:</strong> If clinically indicated, consider transcutaneous pacing (TCP), titrating to effect. Administer analgesics and/or sedatives for TCP. If clinically indicated, administer an anticholinergic (e.g., atropine) and/or a sympathomimetic, titrating to effect.</li></ul>'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Cardiac Arrest',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['If unresponsive with no or abnormal breathing, call for resources and begin CPR until a defibrillator is available.', 'Attach AED/defibrillator as soon as possible.'],
+                    'Rhythm Check': ['<strong>No Pulse:</strong> Check for a shockable rhythm (VF/pVT).<ul><li><strong>Shockable:</strong> Deliver one shock and immediately resume CPR for 2 minutes. Go to VF/pVT protocol.</li><li><strong>Non-Shockable:</strong> Go to Asystole/PEA protocol.</li></ul>', '<strong>Definite Pulse:</strong> Provide rescue breathing (1 breath every 5-6 seconds) and recheck pulse every 2 minutes.'],
+                    'PCP/ICP/ACP Interventions': ['Establish vascular access for all cardiac arrest scenarios.'],
+                    'Transport': ['Transport the patient after interventions, unless resuscitation is terminated.']
+                }
+            },
+            {
+                name: 'Cyanide Poisoning',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['<strong>Safety First:</strong> Remove patient to an uncontaminated area using appropriate PPE. Remove contaminated clothing and wash skin thoroughly.', 'Manage airway and administer oxygen if indicated.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.', 'If signs and symptoms of cyanide poisoning are present, administer amyl nitrate if clinically indicated, titrating to effect.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Cyclic Antidepressant Overdose',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Manage airway and administer oxygen if indicated. Do not induce vomiting.', 'All overdoses must be transported.', 'Contact Medical Control (receiving physician or Poison & Drug Information Service - PADIS).'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.', 'If clinically indicated and advised by Medical Control, administer adsorbent (e.g., activated charcoal), titrating to effect.'],
+                    'Branching Protocols & ACP Interventions': ['<strong>Actively Seizing:</strong> Go to Seizure protocol.', '<strong>Arrhythmias Present:</strong> Go to Tachycardia or Bradycardia protocols.', '<strong>QRS >0.10 seconds or Hypotensive:</strong> If clinically indicated, consider administering an alkalinizing agent (e.g., sodium bicarbonate), titrating to effect.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Dyspnea',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Manage airway, administer oxygen if indicated, and assist respirations if necessary.', 'Allow the patient to assume a position of comfort.', '<strong>EMR:</strong> If indicated, assist the patient with their own prescribed salbutamol MDI.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.', 'If clinically indicated, administer a nebulized bronchodilator (e.g., salbutamol), titrating to effect.', 'If clinically indicated, initiate Continuous Positive Airway Pressure (CPAP), titrating to effect.'],
+                    'ACP Interventions': ['If clinically indicated, consider administering a sympathomimetic, magnesium sulfate, or a steroid, titrating to effect.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Electrical Shock',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['<strong>Safety First:</strong> Ensure the power source is off before approaching. Remove the patient from the source with extreme caution.', 'Maintain airway and administer oxygen if clinically indicated.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.'],
+                    'Branching Protocols': ['<strong>Arrhythmias Noted:</strong> If present, go to the Tachycardia or Bradycardia protocol as appropriate.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Hyperkalemia',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Manage airway and administer oxygen if indicated.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.'],
+                    'Assessment': ['Check for suspected hyperkalemia and/or history of renal impairment with associated ECG changes.<ul><li><strong>If YES (ACP):</strong> If clinically indicated, consider administering calcium, salbutamol, and/or an alkalinizing agent (if metabolic acidosis is suspected), titrating to effect.</li><li><strong>If Patient in Cardiac Arrest (ACP):</strong> Administer treatments for hyperkalemia concurrently with cardiac arrest care. Go to the Cardiac Arrest protocol.</li></ul>'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Hypoglycemic',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Manage airway, administer oxygen if indicated, and maintain body heat.', 'Obtain a blood glucose reading and rule out other causes of altered LOC.', 'If unconscious, place the patient on their side.', '<strong>EMR/PCP/ICP/ACP:</strong> If clinically indicated, administer glucose (e.g., oral glucose), titrating to effect.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.', 'If clinically indicated, administer a hyperglycemic agent (e.g., glucagon, dextrose), titrating to effect.'],
+                    'ACP Interventions': ['If clinically indicated, consider administering vitamin B1 (thiamine), titrating to effect.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Hypothermia',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Manage airway, move to a warm environment, and handle gently to avoid VF.', 'Remove wet clothing, protect injured parts, and do not rub frostbitten areas.', 'Administer warmed oxygen and warm fluids (if conscious and core temp >34°C).'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.'],
+                    'Rewarming Strategy': ['<strong>Core temp <30°C and ETA >1 hr:</strong> Do not attempt active rewarming; warm the ambulance compartment.', '<strong>Otherwise:</strong> Initiate controlled active rewarming with hot packs (not exceeding 43.3°C) over major arteries (carotid, femoral, lateral thorax).'],
+                    'Branching Protocols': ['<strong>No Pulse:</strong> Start CPR.', '<strong>Arrhythmia Present (VF/pVT):</strong> Deliver one shock. Repeat shocks and medications may be indicated, but consult OLMC as metabolism is reduced. Go to appropriate arrhythmia protocol (Bradycardia/Tachycardia) for non-arrest rhythms. Pacing is not indicated for hypothermic bradycardia.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Nausea / Vomiting',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Place the patient in a position of comfort and prepare for emesis.', 'Administer oxygen if clinically indicated.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.', 'If clinically indicated, administer an anti-emetic, titrating to effect.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Near Drowning',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Place the patient in the recovery position, manage the airway, and administer oxygen if indicated.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.', 'If clinically indicated, administer a nebulized bronchodilator, titrating to effect.'],
+                    'Branching Protocols': ['<strong>Apneic/Cardiac Arrest:</strong> If present, go to the Cardiac Arrest protocol.', '<strong>Arrhythmias Present:</strong> If present, go to the Tachycardia or Bradycardia protocol as appropriate.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Organophosphate / Carbamate Poisoning',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['<strong>Safety First:</strong> Responders must wear mask, gloves, and gown.', 'Decontaminate the patient: remove and bag clothing, brush off dry chemicals, and wash skin with water.', 'Manage airway and administer oxygen. If eyes are contaminated, irrigate with normal saline for 20 minutes en route.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.', 'If bronchospasm is present, administer a nebulized bronchodilator, titrating to effect.'],
+                    'ACP Interventions': ['If clinically indicated, administer an anticholinergic (e.g., atropine), titrating to effect.'],
+                    'Branching Protocols': ['<strong>Signs of Shock:</strong> If present, go to the Shock protocol.', '<strong>Bronchospasm:</strong> If present, go to the Dyspnea protocol.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Pain Management',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Place the patient in a position of comfort, administer oxygen if indicated, and record a baseline pain evaluation.', 'Consider non-pharmacological options like ice, heat, elevation, splinting, and distraction.', '<strong>EMR/PCP/ICP/ACP:</strong> If clinically indicated, administer an oral analgesic or NSAID, titrating to effect.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.', 'If clinically indicated, administer a non-narcotic analgesic, titrating to effect.'],
+                    'ACP Interventions': ['If clinically indicated, administer an analgesic (e.g., narcotic), titrating to effect.', 'If pain is unresponsive to analgesics, consider administering a benzodiazepine or sedative, titrating to effect.'],
+                    'Branching Protocols': ['<strong>Signs of Shock:</strong> If present, go to the Shock protocol.', '<strong>Nausea/Vomiting:</strong> If present, go to the Nausea/Vomiting protocol.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Poisoning',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Manage airway and administer oxygen if indicated. Call Medical Control/PADIS for guidance.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.'],
+                    'Route of Exposure': ['<strong>Ingested:</strong> Identify substance and quantity. Transport on side. Administer oral agents (like adsorbent) only on advice of Medical Control/PADIS.', '<strong>Inhaled:</strong> Remove patient to fresh air. Identify substance and estimate exposure duration.', '<strong>On Skin:</strong> Wear PPE. Identify contaminant. Remove clothing, brush off dry powder, and flush skin with water for 20 minutes.', '<strong>In Eye:</strong> Identify contaminant. Flood with lukewarm water for at least 20 minutes.'],
+                    'Transport': ['Transport the patient after initial management.']
+                }
+            },
+            {
+                name: 'Pre-Eclampsia/Eclampsia',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Manage airway, administer oxygen, and obtain a blood glucose reading. If a BLS provider encounters status epilepticus, transport immediately.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.'],
+                    'Assessment & Interventions': ['<strong>Is patient pre-eclamptic?</strong> (BP ≥160/100, edema, SOB, headache, visual changes). <ul><li><strong>ACP:</strong> If yes, and clinically indicated, consider administering Magnesium Sulfate, titrating to effect.</li></ul>', '<strong>Is patient seizing?</strong> <ul><li><strong>ACP:</strong> If yes, and clinically indicated, administer Magnesium Sulfate. Also consider administering a benzodiazepine, titrating to effect.</li></ul>'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Pulmonary Edema',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Place patient in a Fowler\'s position and administer oxygen if indicated.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.', 'If the patient has their own prescribed nitroglycerin, assist with administration.', 'If clinically indicated, administer an anti-anginal (e.g., nitroglycerin), titrating to effect.', 'If clinically indicated, initiate CPAP, titrating to effect.', 'If clinically indicated, consider administering a nebulized bronchodilator, titrating to effect.'],
+                    'ACP Interventions': ['If clinically indicated, consider administering a sympathomimetic, titrating to effect.', '<strong>Note:</strong> Diuretics are not recommended for routine prehospital treatment of pulmonary edema but remain within the ACP scope for specific environments (e.g., in facilities).'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Pyrexic Patient',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Administer oxygen if indicated. If seizure is present on arrival, gradually cool the child.', 'Obtain temperature via axilla (<6 years old) or orally (>6 years old).'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.', 'If clinically indicated, consider administering an antipyretic, titrating to effect.'],
+                    'Branching Protocols': ['<strong>Actively Seizing:</strong> If present, go to the Seizure protocol.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Seizure',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Turn patient on their side, manage airway, and administer oxygen.', 'Protect patient\'s dignity and treat any injuries.', 'Obtain a blood glucose reading.', 'If a BLS provider encounters status epilepticus, transport immediately.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.'],
+                    'ACP Interventions': ['If clinically indicated, consider administering a benzodiazepine, titrating to effect.'],
+                    'Branching Protocols': ['<strong>Hypoglycemic:</strong> If present, go to the Hypoglycemic protocol.', '<strong>Eclampsia:</strong> If the patient has eclampsia, go to the Pre-Eclampsia/Eclampsia protocol.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Severe Sepsis / Septic Shock',
+                category: 'Medical',
+                details: {
+                    'Recognition': ['Temperature >38°C or <36°C, HR >90, or RR >20 (any two), PLUS at least one sign of hypoperfusion (BP <90, SpO2 <90%, mottled skin, altered mental state).'],
+                    'Standard Approach & Ongoing Assessment': ['Manage airway, administer oxygen, and obtain a blood glucose reading.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access. Rule out hypothermia.', '<strong>For adults (>12 years old):</strong> If clinically indicated, administer a fluid challenge and an antipyretic, titrating to effect.'],
+                    'ACP Interventions': ['If clinically indicated, consider administering a sympathomimetic, titrating to effect.', 'If there is a >45 minute delay to antibiotic administration at the hospital, consider administering a broad-spectrum antibiotic if clinically indicated.'],
+                    'Branching Protocols': ['If patient is <12 years old, go to Pyrexic Patient protocol.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Shock',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Manage airway, control bleeding, and administer oxygen if indicated.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.', 'Maintain blood pressure per recommendations for the type of shock (for adults) or by age (for pediatrics).', 'If clinically indicated, administer a fluid challenge, titrating to effect.', 'If clinically indicated, apply hemostatic agents, titrating to effect.'],
+                    'ACP Interventions': ['If clinically indicated, consider administering Tranexamic Acid (TXA) and/or a sympathomimetic, titrating to effect.'],
+                    'Branching Protocols': ['<strong>Arrhythmia Present:</strong> If present, go to the Tachycardia or Bradycardia protocol.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Stroke',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Manage airway and administer oxygen if indicated. Obtain a blood glucose reading.', 'Protect affected limbs and, if not contraindicated, elevate the head of the stretcher ~30 degrees.', 'If unconscious, transport patient on their non-paralyzed side.', 'Follow the Saskatchewan Acute Stroke Pathway for assessment (FAST/VAN) and destination decisions.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.'],
+                    'Branching Protocols': ['<strong>Arrhythmia Present:</strong> If present, go to the Tachycardia or Bradycardia protocol.'],
+                    'Transport': ['Transport patient to the appropriate designated stroke center based on pathway guidelines.']
+                }
+            },
+            {
+                name: 'Tachycardia',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Manage airway and administer oxygen if indicated.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access. Rule out hypovolemia as a cause.'],
+                    'Rhythm/Patient Status (>150/min)': ['<strong>Stable (Narrow and Wide QRS):</strong> <ul><li><strong>ACP:</strong> If clinically indicated, consider vagal maneuvers, then an antiarrhythmic (e.g., adenosine), titrating to effect.</li></ul>', '<strong>Unstable (Narrow and Wide QRS):</strong> <ul><li><strong>ACP:</strong> If clinically indicated, perform synchronized cardioversion. Consider administering a sedative and/or analgesic for the procedure. Also consider an antiarrhythmic and/or Magnesium Sulfate, titrating to effect.</li></ul>'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Unconscious Unknown Etiology',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Manage airway, suction as needed, and administer oxygen if indicated.', 'Obtain a blood glucose reading.', '<strong>EMR/PCP/ICP/ACP:</strong> If clinically indicated, consider administering an opioid antagonist (e.g., naloxone), titrating to effect. EMR should contact Medical Control after one repeat dose if necessary.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.'],
+                    'Branching Protocols': ['<strong>Hypoglycemic:</strong> If present, go to the Hypoglycemic protocol.', '<strong>Hypotensive:</strong> If present, go to the Shock protocol.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Ventricular Fibrillation / Pulseless VT',
+                category: 'Medical',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Initiate CPR, manage airway, administer oxygen, and attach an AED.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.', 'If clinically indicated, defibrillate, titrating energy to effect.', 'Rule out reversible causes.'],
+                    'ACP Interventions': ['If clinically indicated, consider administering a sympathomimetic (e.g., epinephrine), an antiarrhythmic (e.g., amiodarone), and/or magnesium sulfate, titrating to effect.'],
+                    'Branching Protocols': ['<strong>Termination:</strong> If criteria are met, proceed to the Death in the Field policy.'],
+                    'Transport': ['Transport if resuscitation is continued.']
+                }
+            },
+            // --- TRAUMA ---
+            {
+                name: 'Abdominal Trauma',
+                category: 'Trauma',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Administer oxygen and consider spinal motion restriction (SMR) if indicated.', 'Cover abdominal wounds or eviscerations with saline soaks and an occlusive dressing.', 'Position patient to prevent strangulation of exposed viscera (e.g., raising lower extremities or bending knees).'],
+                    'PCP/ICP/ACP Interventions': ['If signs of shock are present, establish intravenous access and initiate cardiac monitoring.'],
+                    'Branching Protocols': ['<strong>Shock:</strong> If signs and symptoms of shock are present, go to the Shock protocol.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Amputation Trauma',
+                category: 'Trauma',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Stop bleeding and locate amputated parts.', 'Administer oxygen if indicated.', '<strong>Care of Amputated Part:</strong> Gently rinse with saline, wrap in sterile dressings, place in a sealed plastic bag, and place the bag in a container of water and ice. Label with patient name, date, and time.', 'Record a baseline pain evaluation.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.'],
+                    'ACP Interventions': ['If clinically indicated, consider administering a narcotic analgesic, titrating to effect.'],
+                    'Branching Protocols': ['<strong>Shock:</strong> If signs and symptoms of shock are present, go to the Shock protocol.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Burn Trauma',
+                category: 'Trauma',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Ensure scene safety. Stop the burning process. Estimate burn depth and percentage of body surface area (BSA).', 'Administer oxygen if indicated and record a baseline pain evaluation.'],
+                    'Management by Source': ['<strong>Flame:</strong> Apply a clean, dry, non-adherent dressing. Use cold compresses only if burn is <20% BSA. Remove jewelry.', '<strong>Chemical:</strong> Remove contaminated clothing. If a dry powder, brush off before flushing skin with water. Identify the contaminant. For eye exposure, flood with water or saline for 20 minutes.', '<strong>Electrical:</strong> Eliminate electrical contact safely. Identify entry and exit wounds.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.'],
+                    'Branching Protocols': ['<strong>Pain:</strong> If present, go to the Pain Management protocol.', '<strong>Arrhythmia:</strong> If present, go to the appropriate Tachycardia or Bradycardia protocol.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Chest Trauma',
+                category: 'Trauma',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Manage airway and correct hypoxia with oxygen. Seal open chest wounds with an occlusive dressing.', 'Allow patient to assume a position of comfort that aids breathing. Stabilize flail segments or impaled objects.', 'Assess for tracheal deviation, subcutaneous emphysema, and JVD.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.'],
+                    'ACP Interventions': ['If signs of tension pneumothorax are present, perform a needle thoracostomy.'],
+                    'Branching Protocols': ['<strong>Shock:</strong> If signs and symptoms of shock are present, go to the Shock protocol.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'External Bleeding',
+                category: 'Trauma',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Control bleeding with direct pressure dressings and elevation. Apply additional dressings in layers if needed.', 'If indicated, apply a tourniquet and record the time of application.', 'Immobilize impaled objects securely. Administer oxygen if indicated.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.', 'If clinically indicated, apply hemostatic agents, titrating to effect.'],
+                    'Branching Protocols': ['<strong>Shock:</strong> If signs and symptoms of shock are present, go to the Shock protocol.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Head / Neck and Spinal Trauma',
+                category: 'Trauma',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Do not hyperextend the neck. Manage airway and administer oxygen.', 'If clinically indicated, apply spinal motion restriction (SMR). See Spinal Management protocol for criteria.', 'Observe for cerebrospinal fluid (CSF) leak from nose or ears.', 'Perform and document motor/sensory assessments before and after SMR.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.'],
+                    'Branching Protocols': ['<strong>Shock:</strong> If signs and symptoms of shock are present, go to the Shock protocol.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Heat Injuries',
+                category: 'Trauma',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Remove patient from the heat source and administer oxygen if indicated.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.'],
+                    'Temperature Assessment': ['<strong>Temperature >40°C (Heat Stroke):</strong> Remove clothing and cool by sponging with lukewarm water. Stop active cooling if temperature drops below 38.8°C or if shivering starts.', '<strong>Temperature 37.7°C – 40°C (Heat Exhaustion):</strong> Increase fluid intake if not contraindicated.'],
+                    'Branching Protocols': ['<strong>Pyrexia:</strong> If the patient appears pyrexic (feverish), go to the Pyrexic Patient protocol.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Multiple Trauma',
+                category: 'Trauma',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Manually immobilize the head, neck, and spine.', 'Administer oxygen, dress major open wounds, and splint major fractures.', 'Observe and record the mechanism of injury.'],
+                    'PCP/ICP/ACP Interventions': ['Establish cardiac monitoring and vascular access.'],
+                    'Branching Protocols': ['<strong>Pain Present:</strong> Go to the Pain Management protocol.', '<strong>Signs of Shock:</strong> Go to the Shock protocol.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Musculoskeletal Trauma',
+                category: 'Trauma',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Administer oxygen if indicated and protect the injury from excessive movement.', 'Check distal pulses and sensation before and after splinting.', 'Align fractures to a position of function with gentle traction if no resistance is met; otherwise, splint in the position found.', 'Absence of a distal pulse is an orthopedic emergency requiring immediate transport.', 'Elevate the limb and apply cold packs. Record a baseline pain evaluation.'],
+                    'PCP/ICP/ACP Interventions': ['Establish vascular access.'],
+                    'Branching Protocols': ['<strong>Signs of Shock:</strong> Go to the Shock protocol.', '<strong>Pain Present:</strong> Go to the Pain Management protocol.'],
+                    'Transport': ['Transport the patient after interventions.']
+                }
+            },
+            {
+                name: 'Sexual Assault',
+                category: 'Trauma',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Provide reassurance and emotional support. Treat related injuries as indicated.', 'Protect the scene and preserve evidence in cooperation with law enforcement.', 'Discourage the patient from bathing, douching, or changing clothes.', 'Document findings and treatments clearly on the PCR.'],
+                    'Transport': ['Transport the patient after providing initial care and support.']
+                }
+            },
+            {
+                name: 'Spinal Management',
+                category: 'Trauma',
+                details: {
+                    'Description': ['This is an assessment algorithm to determine the need for Spinal Motion Restriction (SMR).'],
+                    'Initial Assessment': ['<strong>1. High-energy mechanism?</strong> (e.g., high-speed MVC, axial load, ejection). If no, SMR not required.', '<strong>2. Reliable patient exam?</strong> (Not intoxicated, GCS 15, no distracting injuries, no communication issues). If no, apply SMR.', '<strong>3. Spinal deformity, pain, or tenderness?</strong> If yes, apply SMR.', '<strong>4. Abnormal motor/sensory exam?</strong> (weakness, numbness, incontinence). If yes, apply SMR.', '<strong>5. Full range of motion without pain?</strong> If no, apply SMR.'],
+                    'Outcome': ['If all checks are passed, the c-spine is cleared pre-hospitally. If any check fails, apply SMR with a c-collar.'],
+                    'SMR Application': ['SMR is maintained with a rigid cervical collar and securing the patient to the EMS stretcher. Extrication devices (e.g., long backboard, scoop) should be used for movement but the patient should be removed from them as soon as practical.'],
+                    'Transport': ['Transport the patient after assessment and application of SMR if required.']
+                }
+            },
+             // --- OBSTETRICS ---
+            {
+                name: 'Childbirth - Normal Delivery',
+                category: 'Obstetrics',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Manage airway and administer oxygen if indicated. Check perineum for bulging to assess if delivery is imminent.', 'Reassure the mother and instruct her on pushing and breathing.'],
+                    'Delivery Process': ['Support the head and anterior shoulder; do not pull the baby. Suction the pharynx (mouth then nose) only if obstruction is suspected.', 'Check for a nuchal cord; if present, slip it over the head or clamp and cut if too tight.', 'Stimulate the baby to cry. Wrap in a dry blanket and place on the mother\'s abdomen.', 'Clamp and cut the umbilical cord (approx. 6" from baby, second clamp 2" closer to mother).', 'If placenta delivers, massage the mother\'s lower abdomen until firm and bring placenta to the hospital.'],
+                    'PCP/ICP/ACP Interventions': ['<strong>PCP/ICP:</strong> Establish vascular access. If indicated, consider gaseous analgesic. If indicated post-delivery for bleeding, administer an oxytocic.', '<strong>ACP:</strong> If indicated post-delivery for bleeding, administer an oxytocic.'],
+                    'Transport': ['Transport mother and baby after delivery.']
+                }
+            },
+            {
+                name: 'Childbirth - Delivery Complications',
+                category: 'Obstetrics',
+                details: {
+                    'Breech Presentation': ['This is best handled in a hospital. Encourage breathing through contractions.', 'If delivery is imminent, allow delivery to the umbilicus, supporting the body. Gently extract 4-6" of umbilical cord.', 'Let the baby hang by gravity for ~20 seconds to allow the head to flex, then lift the baby\'s body up over the mother\'s abdomen to facilitate delivery of the head.'],
+                    'Prolapsed Cord': ['Place mother in Trendelenburg or knee-chest position. Instruct her to pant with contractions to prevent pushing.', 'Insert a gloved hand into the vagina and gently push the baby\'s head off the cord. Do not compress the cord with your hand.', 'Transport immediately. Do not remove your hand until relieved by hospital staff.'],
+                    'Postpartum Hemorrhage': ['Control bleeding by firmly massaging the lower abdomen.', 'Treat for shock and transport immediately.', '<strong>PCP/ICP:</strong> If indicated, administer an oxytocic.', '<strong>ACP:</strong> If indicated, consider an oxytocic infusion and/or Tranexamic Acid (TXA), titrating to effect.'],
+                    'Transport': ['Transport immediately for all complications.']
+                }
+            },
+            // --- PALLIATIVE CARE ---
+            {
+                name: 'Palliative Care - Treat and Refer',
+                category: 'Palliative Care',
+                details: {
+                    'Framework': ['This is a framework for managing palliative patients at home to avoid transport when appropriate.'],
+                    '1. Identify': ['Patient is receiving palliative care, has goals of care focused on comfort, and agrees to treatment at home.'],
+                    '2. Collaborate': ['Initiate a collaborative care plan with the patient\'s physician, palliative team, or OLMC. If collaboration is not possible, paramedics can treat according to a pre-existing care plan within their scope.'],
+                    '3. Closure': ['If symptoms are managed, create a 12-hour follow-up care plan with the patient/family and collaborator. Provide a contact number for changes in condition.'],
+                    '4. Transport': ['Transport if criteria are not met, collaboration is not an option (and no pre-existing plan exists), or follow-up cannot be arranged in a timely manner.']
+                }
+            },
+            {
+                name: 'Palliative Care - Dyspnea',
+                category: 'Palliative Care',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Place patient in a position of comfort and administer oxygen if indicated.'],
+                    'Treatment Guidance': ['Decision to treat at home depends on symptom severity, availability of a clinician for consultation, existence of a pre-established care plan, and ability to monitor/follow-up. If no plan or consult is available, treat per non-palliative protocols.'],
+                    'PCP/ICP/ACP Interventions': ['If clinically indicated, consider administering opioids (oral, subcutaneous, or IV) for dyspnea, titrating to effect.'],
+                    'ACP Interventions': ['If clinically indicated, consider administering a sympathomimetic, titrating to effect.', 'For terminal respiratory congestion (end of life), consider administering an anticholinergic, titrating to effect.'],
+                    'Disposition': ['<strong>Remain at Home:</strong> If dyspnea is controlled, the patient chooses to remain home, AND contact is made with their primary healthcare provider.', '<strong>Transport:</strong> If any of the above conditions are not met, or if the provider is an EMR.']
+                }
+            },
+            {
+                name: 'Palliative Care - Pain Management',
+                category: 'Palliative Care',
+                details: {
+                    'Standard Approach & Ongoing Assessment': ['Place patient in a position of comfort and record a baseline pain evaluation.', 'Consider non-pharmacological options (ice, heat, positioning, distraction).', '<strong>EMR/PCP/ICP/ACP:</strong> If clinically indicated, administer an oral analgesic or NSAID, titrating to effect.'],
+                    'PCP/ICP/ACP Interventions': ['If clinically indicated, administer a non-narcotic analgesic, titrating to effect.', '<strong>PCP/ICP/ACP with physician/NP order:</strong> If an order exists, consider administering HYDROMorphone, titrating to effect.'],
+                    'ACP Interventions': ['If clinically indicated, administer an analgesic (e.g., narcotic), titrating to effect.'],
+                    'Disposition': ['<strong>Remain at Home:</strong> If pain is controlled, the patient chooses to remain home, AND contact is made with their primary healthcare provider.', '<strong>Transport:</strong> If any of the above conditions are not met, or if the provider is an EMR.']
+                }
+            }
+        ];
+
+        // --- DOM ELEMENTS & FUNCTIONS ---
+        const mainHeader = document.getElementById('main-header');
+        const azNavWrapper = document.getElementById('az-nav-sticky-wrapper');
+        const policyListContainer = document.getElementById('policyList');
+        const searchInput = document.getElementById('searchInput');
+        const noResultsContainer = document.getElementById('noResults');
+        const azNavContainer = document.getElementById('az-nav');
+        
+        function renderPolicies(policiesToRender) {
+            policyListContainer.innerHTML = '';
             
-            if (visibleCount === 0) {
-                noResultsMessage.style.display = 'block';
+            if (policiesToRender.length === 0 && searchInput.value.length > 0) {
+                noResultsContainer.classList.remove('hidden');
             } else {
-                noResultsMessage.style.display = 'none';
+                noResultsContainer.classList.add('hidden');
+                
+                const groupedPolicies = policiesToRender.reduce((acc, policy) => {
+                    const firstLetter = policy.name.charAt(0).toUpperCase();
+                    if (!acc[firstLetter]) acc[firstLetter] = [];
+                    acc[firstLetter].push(policy);
+                    return acc;
+                }, {});
+
+                const fragment = document.createDocumentFragment();
+
+                Object.keys(groupedPolicies).sort().forEach(letter => {
+                    const heading = document.createElement('div');
+                    heading.id = `letter-${letter}`;
+                    heading.className = 'pt-4';
+                    heading.innerHTML = `<h2 class="text-xl font-bold text-cyan-400 border-b border-slate-700 pb-2 mb-3">${letter}</h2>`;
+                    fragment.appendChild(heading);
+                    
+                    groupedPolicies[letter].forEach(policy => {
+                        const card = createPolicyCard(policy);
+                        fragment.appendChild(card);
+                    });
+                });
+                policyListContainer.appendChild(fragment);
             }
         }
+        
+        function getCategoryColor(category) {
+            switch(category) {
+                case 'Medical': return 'bg-blue-500/10 text-blue-400';
+                case 'Trauma': return 'bg-red-500/10 text-red-400';
+                case 'Obstetrics': return 'bg-pink-500/10 text-pink-400';
+                case 'Palliative Care': return 'bg-purple-500/10 text-purple-400';
+                case 'General Policies': return 'bg-green-500/10 text-green-400';
+                default: return 'bg-slate-600 text-slate-300';
+            }
+        }
+
+        function createPolicyCard(policy) {
+            const div = document.createElement('div');
+            div.className = `bg-slate-800/50 rounded-xl ring-1 ring-slate-700/80 shadow-md overflow-hidden`;
+
+            let detailsHtml = '';
+            for (const [title, points] of Object.entries(policy.details)) {
+                detailsHtml += `
+                    <div class="flex items-start gap-x-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center">
+                           <svg class="w-5 h-5 text-cyan-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6C5.44772 2 5 2.44772 5 3V21C5 21.5523 5.44772 22 6 22H18C18.5523 22 19 21.5523 19 21V8L14 2ZM17 9V4.41421L12.5858 9H17ZM7 4H13V8C13 8.55228 13.4477 9 14 9H18V20H7V4ZM9 12H15V14H9V12ZM9 16H15V18H9V16Z"></path></svg>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">${title}</h4>
+                            <ul class="mt-1 text-slate-300 text-sm leading-relaxed list-disc list-outside pl-5 space-y-1">
+                                ${points.map(p => `<li>${p}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            }
+
+            div.innerHTML = `
+                <button class="accordion-header focus-ring w-full p-4 text-left flex justify-between items-center hover:bg-slate-700/50 transition-colors duration-200" aria-expanded="false">
+                    <div class="flex flex-col items-start text-left">
+                        <h3 class="text-md font-semibold text-slate-200">${policy.name}</h3>
+                        <span class="text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full mt-2 ${getCategoryColor(policy.category)}">${policy.category}</span>
+                    </div>
+                    <svg class="chevron w-5 h-5 text-slate-500 flex-shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="accordion-content">
+                    <div class="px-4 pb-5 pt-2 border-t border-slate-700/80 space-y-5">
+                        ${detailsHtml}
+                    </div>
+                </div>
+            `;
+            return div;
+        }
+
+        function generateAzNav() {
+            const availableLetters = [...new Set(policies.map(policy => policy.name.charAt(0).toUpperCase()))].sort();
+            
+            azNavContainer.innerHTML = '';
+            
+            availableLetters.forEach(letter => {
+                const button = document.createElement('button');
+                button.dataset.target = `#letter-${letter}`;
+                button.textContent = letter;
+                button.className = 'focus-ring px-3 py-1.5 rounded-md text-sm font-semibold text-slate-300 hover:bg-slate-700 hover:text-cyan-300 transition-colors duration-200';
+                azNavContainer.appendChild(button);
+            });
+        }
+
+        function setAzNavPosition() {
+            const headerHeight = mainHeader.offsetHeight;
+            azNavWrapper.style.top = `${headerHeight}px`;
+        }
+
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        const debouncedRender = debounce(filterAndRender, 250);
+        searchInput.addEventListener('input', debouncedRender);
+
+        function filterAndRender() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            if (searchTerm === '') {
+                renderPolicies(policies);
+                return;
+            }
+            const filteredPolicies = policies.filter(policy => 
+                JSON.stringify(policy).toLowerCase().includes(searchTerm)
+            );
+            renderPolicies(filteredPolicies);
+        }
+
+        policyListContainer.addEventListener('click', (e) => {
+            const header = e.target.closest('.accordion-header');
+            if (header) {
+                const content = header.nextElementSibling;
+                const isExpanded = header.getAttribute('aria-expanded') === 'true';
+                header.setAttribute('aria-expanded', !isExpanded);
+                content.classList.toggle('open');
+            }
+        });
+        
+        azNavContainer.addEventListener('click', (e) => {
+            const navButton = e.target.closest('button');
+            if (navButton) {
+                const targetId = navButton.dataset.target;
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const offset = mainHeader.offsetHeight + azNavWrapper.offsetHeight;
+                    const elementPosition = targetElement.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - offset;
+        
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: "smooth"
+                    });
+                }
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            policies.sort((a, b) => a.name.localeCompare(b.name));
+            renderPolicies(policies);
+            generateAzNav();
+            setAzNavPosition();
+        });
+
+        const debouncedSetAzNavPosition = debounce(setAzNavPosition, 100);
+        window.addEventListener('resize', debouncedSetAzNavPosition);
+
     </script>
 </body>
 </html>
+
 
