@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policy Directory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .policy-card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .policy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto px-4 py-8 md:py-12">
+
+        <!-- Header Section -->
+        <header class="text-center mb-8 md:mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900">Policy Directory</h1>
+            <p class="mt-3 text-lg text-gray-600 max-w-2xl mx-auto">Your central hub for all company policies. Search, review, and stay informed.</p>
+        </header>
+
+        <!-- Search Bar -->
+        <div class="mb-8 max-w-2xl mx-auto">
+            <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+                <input 
+                    id="search" 
+                    type="text" 
+                    placeholder="Search for policies (e.g., 'Remote Work', 'Security')" 
+                    class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-full focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out"
+                    onkeyup="filterPolicies()">
+            </div>
+        </div>
+
+        <!-- Policies Grid -->
+        <div id="policy-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Policy Card 1 -->
+            <div class="policy-card bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col" data-name="Remote Work Policy" data-category="HR">
+                <div class="flex-grow">
+                    <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mb-3">Human Resources</span>
+                    <h2 class="text-xl font-bold text-gray-900 mb-2">Remote Work Policy</h2>
+                    <p class="text-gray-600 text-sm leading-relaxed">Guidelines and expectations for employees working remotely, including communication protocols, equipment, and security requirements.</p>
+                </div>
+                <div class="mt-6 flex justify-end space-x-3">
+                    <button class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg">Download PDF</button>
+                    <button class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg">View Full Policy</button>
+                </div>
+            </div>
+
+            <!-- Policy Card 2 -->
+            <div class="policy-card bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col" data-name="Information Security Policy" data-category="IT">
+                 <div class="flex-grow">
+                    <span class="inline-block bg-red-100 text-red-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mb-3">IT & Security</span>
+                    <h2 class="text-xl font-bold text-gray-900 mb-2">Information Security Policy</h2>
+                    <p class="text-gray-600 text-sm leading-relaxed">Mandatory procedures for protecting company and customer data, covering data classification, access control, and incident response.</p>
+                </div>
+                <div class="mt-6 flex justify-end space-x-3">
+                    <button class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg">Download PDF</button>
+                    <button class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg">View Full Policy</button>
+                </div>
+            </div>
+
+            <!-- Policy Card 3 -->
+            <div class="policy-card bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col" data-name="Employee Code of Conduct" data-category="HR">
+                 <div class="flex-grow">
+                    <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mb-3">Human Resources</span>
+                    <h2 class="text-xl font-bold text-gray-900 mb-2">Employee Code of Conduct</h2>
+                    <p class="text-gray-600 text-sm leading-relaxed">Outlines professional behavior standards, including anti-harassment, anti-discrimination, and conflict of interest policies.</p>
+                </div>
+                <div class="mt-6 flex justify-end space-x-3">
+                    <button class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg">Download PDF</button>
+                    <button class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg">View Full Policy</button>
+                </div>
+            </div>
+
+            <!-- Policy Card 4 -->
+            <div class="policy-card bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col" data-name="Travel and Expense Policy" data-category="Finance">
+                 <div class="flex-grow">
+                    <span class="inline-block bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mb-3">Finance</span>
+                    <h2 class="text-xl font-bold text-gray-900 mb-2">Travel and Expense Policy</h2>
+                    <p class="text-gray-600 text-sm leading-relaxed">Procedures for booking business travel and submitting expenses for reimbursement. Details approved vendors and spending limits.</p>
+                </div>
+                <div class="mt-6 flex justify-end space-x-3">
+                    <button class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg">Download PDF</button>
+                    <button class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg">View Full Policy</button>
+                </div>
+            </div>
+            
+            <!-- Policy Card 5 -->
+            <div class="policy-card bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col" data-name="Acceptable Use of Technology" data-category="IT">
+                 <div class="flex-grow">
+                    <span class="inline-block bg-red-100 text-red-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mb-3">IT & Security</span>
+                    <h2 class="text-xl font-bold text-gray-900 mb-2">Acceptable Use of Technology</h2>
+                    <p class="text-gray-600 text-sm leading-relaxed">Defines appropriate use of company-owned devices, networks, and software. Includes privacy and monitoring information.</p>
+                </div>
+                <div class="mt-6 flex justify-end space-x-3">
+                    <button class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg">Download PDF</button>
+                    <button class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg">View Full Policy</button>
+                </div>
+            </div>
+            
+            <!-- Policy Card 6 -->
+            <div class="policy-card bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col" data-name="Paid Time Off (PTO) Policy" data-category="HR">
+                 <div class="flex-grow">
+                    <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mb-3">Human Resources</span>
+                    <h2 class="text-xl font-bold text-gray-900 mb-2">Paid Time Off (PTO) Policy</h2>
+                    <p class="text-gray-600 text-sm leading-relaxed">Details on vacation, sick leave, and personal day accrual, usage, and request procedures. Includes holiday schedules.</p>
+                </div>
+                <div class="mt-6 flex justify-end space-x-3">
+                    <button class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg">Download PDF</button>
+                    <button class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg">View Full Policy</button>
+                </div>
+            </div>
+            
+             <!-- No results message -->
+            <div id="no-results" class="hidden col-span-1 md:col-span-2 lg:col-span-3 text-center py-12">
+                <h3 class="text-xl font-semibold text-gray-700">No Policies Found</h3>
+                <p class="text-gray-500 mt-2">Try adjusting your search terms. If you can't find a policy, please contact HR.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        function filterPolicies() {
+            const searchInput = document.getElementById('search').value.toLowerCase();
+            const policyCards = document.querySelectorAll('.policy-card');
+            const noResultsMessage = document.getElementById('no-results');
+            let visibleCount = 0;
+
+            policyCards.forEach(card => {
+                const policyName = card.dataset.name.toLowerCase();
+                const policyCategory = card.dataset.category.toLowerCase();
+                
+                if (policyName.includes(searchInput) || policyCategory.includes(searchInput)) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            if (visibleCount === 0) {
+                noResultsMessage.style.display = 'block';
+            } else {
+                noResultsMessage.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
+
